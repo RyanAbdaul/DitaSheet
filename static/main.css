@@ -1,0 +1,69 @@
+html{
+    margin: 0;
+    padding: 0;
+}
+header {
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    /* background-color: ; */
+    padding: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header .settings .logo img{
+    max-width: 30px;
+    margin-right: 10px;
+}
+
+header .settings{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header .settings main ul{
+    display: flex;
+    gap: 15px;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+header .header_tools .profile-photo img{
+    width: 40px;
+}
+
+header .settings main ul li:hover{
+    cursor: pointer;
+}
+
+.tools_bar{
+    height: 40px;
+    background-color: #f0f2f5;
+    border-radius: 30px;
+    max-width: 98%;
+    margin: 0 auto 40px auto;
+    
+}
+
+.table{
+    text-align: center;
+}
+
+
+th, td{
+    padding: 0 !important;
+    min-width: 50px;
+}
+
+
+td:hover{
+    outline: 1px solid grey;
+}
+
+.row_num{
+    font-size: 12px;
+}

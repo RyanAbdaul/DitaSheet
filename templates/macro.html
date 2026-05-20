@@ -1,0 +1,9 @@
+{% macro input(name, placeholder, type='text', autofocus=False) %}
+    <input 
+        autocomplete="off" 
+        name="{{ name }}" 
+        type="{{ type }}" 
+        placeholder="{{ placeholder }}"
+        {% if autofocus %}autofocus{% endif %}
+    >
+{% endmacro %}

@@ -1,0 +1,12 @@
+{% extends "loginlayout.html" %}
+{% import "macro.html" as forms %}
+
+        {% block auth_content %}
+        <form action="/login" method="POST">
+            {{forms.input('user_email', 'Email...', type='email', autofocus=True)}}
+            {{forms.input('user_password', 'Password...', type='password')}}
+            <span class="account_stat">you don't have an account? <a href="{{ url_for('register') }}">Register</a></span>
+            <input class="submit" type="submit" value="Login">
+
+        </form>
+        {% endblock %}

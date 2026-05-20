@@ -1,0 +1,11 @@
+{% extends "loginlayout.html" %}
+{% import "macro.html" as forms %}
+
+        {% block auth_content %}
+        <form action="/login" method="POST">
+            {{forms.input('user_email', 'Email...', type='email', autofocus=True)}}
+            {{forms.input('user_password', 'Password...', type='password')}}
+            <span>User not found kindly register</span>
+            <input class="submit" type="submit" value="Login">
+        </form>
+        {% endblock %}
