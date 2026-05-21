@@ -59,11 +59,25 @@ th, td{
     min-width: 50px;
 }
 
-
-td:hover{
-    outline: 1px solid grey;
-}
+/* td:focus{
+} */
 
 .row_num{
     font-size: 12px;
+}
+
+.header_tools{
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.is-selected {
+    background-color: rgba(14, 103, 235, 0.249) !important;
+    border-right: 2px solid rgba(14, 103, 235, 0.949) !important;
+    border-left: 2px solid rgba(14, 103, 235, 0.949) !important;
+    border-top: 1px solid rgba(14, 103, 235, 0.949) !important;
+    border-bottom: 1px solid rgba(14, 103, 235, 0.949) !important;
 }

@@ -12,10 +12,10 @@ ITEMS = [
 
 # List representing spreadsheet columns (A through Z) used to construct the coordinate grid
 COLUMNS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
+# # WARNING: Global state query. This runs only once when the server boots.
+# # Modifying cells via AJAX will not update this global variable dynamically.
+# get_cells = dbmanager.get_all_cells(session['user_email'])
 
-# WARNING: Global state query. This runs only once when the server boots.
-# Modifying cells via AJAX will not update this global variable dynamically.
-get_cells = dbmanager.get_all_cells()
 
 @app.route('/')
 def index():
@@ -23,7 +23,7 @@ def index():
     # Check if the user logged in recently
     check_session = session.get('user_email', None)
     if check_session:
-        return redirect('/layoutwo')
+        return redirect('/index')
     # else
     return render_template('login.html')
 
@@ -69,7 +69,7 @@ def login():
         # Safely gather user submissions from HTTP request form body
         email = request.form.get('user_email')
         password_attempt = request.form.get('user_password')
-        
+
         # Block submissions with incomplete values to protect downstream methods
         if not email or not password_attempt:
             return redirect('/login')
@@ -87,11 +87,11 @@ def login():
         # SET UP SESSION
         session['user_email'] = user.email
         # Credentials match completely; award authorization to open the application grid
-        return redirect('/layoutwo')
+        return redirect('/index')
     # Default behavior for incoming GET requests: render standard login panel
     check_session = session.get('user_email', None)
     if check_session:
-        return redirect('/layoutwo')
+        return redirect('/index')
     return render_template('login.html')
 
 @app.route('/wrong')
@@ -104,7 +104,7 @@ def failure():
     """Fallback utility path to explicitly render failure alert UI."""
     return render_template('failure.html')
 
-@app.route('/layoutwo')
+@app.route('/index')
 def spreadsheet():
     """
     Generates and processes core spreadsheet canvas view.
@@ -118,17 +118,22 @@ def spreadsheet():
     columns = COLUMNS
     
     # Dynamic live sync: Pull down all modified cells from the storage engine on call
-    raw_cells = dbmanager.get_all_cells() 
+    raw_cells = dbmanager.get_all_cells(session['user_email']) 
     
     # Performance Optimization: Convert raw lists like [{'cell_id':'a1','value':'foo'}] 
     # into a hash-map dict like {'a1':'foo'} for linear parsing within the template loops
     cells_dict = {row['cell_id']: row['value'] for row in raw_cells}
     
     # Hand off parsed operational elements over to layoutwo rendering engine
-    return render_template('layoutwo.html', 
+    return render_template('index.html',
                             items=header_items, 
                             cols=columns, 
                             cells=cells_dict) 
+
+@app.route('/logout')
+def logout():
+    session.pop('user_email', None) # Erase the session locker
+    return redirect('/login')
 
 @app.route('/save_cell', methods=['POST'])
 def save_cell():
@@ -141,9 +146,9 @@ def save_cell():
     data = request.get_json()
     cell_id = data.get('id')
     content = data.get('content')
-    
+    user_email = 'user_email'
     # Route atomic target values straight down to relational model persistence methods
-    dbmanager.update_cell(cell_id, content)
+    dbmanager.update_cell(cell_id, content, session[user_email])
     
     # Issue serialized status dictionary verification back to web API fetch engines
     return jsonify({"status": "success"})
@@ -151,3 +156,6 @@ def save_cell():
 if __name__ == '__main__':
     # Boot development environment sandbox instance mapping localized custom binding specifications
     app.run(debug=True, port=5001)
+    
+    
+    

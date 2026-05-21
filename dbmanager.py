@@ -23,13 +23,13 @@ def create_user(email, password):
 def get_user_by_email(email):
     return query_db("SELECT * FROM users WHERE email = ?", (email,), one=True)
 
-def update_cell(cell_id, value):
+def update_cell(cell_id, value, email):
     # 'INSERT OR REPLACE' handles both creating a new cell and updating an existing one
-    return query_db("INSERT OR REPLACE INTO cells (cell_id, value) VALUES (?, ?)", (cell_id, value))
+    return query_db("INSERT OR REPLACE INTO cells (cell_id, value, user_email) VALUES (?, ?, ?)", (cell_id, value, email))
 
-def get_all_cells():
+def get_all_cells(email):
     # Fetches all rows from the cells table
-    return query_db("SELECT * FROM cells")
+    return query_db("SELECT * FROM cells WHERE user_email = ?", (email,))
 
 def get_all_emails():
     return query_db("SELECT email from users WHERE email != ''")
